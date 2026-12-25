@@ -1,3 +1,4 @@
+import base64
 import logging
 from typing import Dict, Tuple
 
@@ -19,7 +20,9 @@ class NtfyMessage(Message):
     def render_message(
         self,
     ) -> Tuple[Dict, bytes]:
-        headers: Dict = {"Title": self.title.encode(encoding="utf-8")}
+        # RFC 2047 keeps the header ASCII-only: https://docs.ntfy.sh/publish/#message-title
+        title = base64.b64encode(self.title.encode("utf-8")).decode("ascii")
+        headers: Dict = {"Title": f"=?UTF-8?B?{title}?="}
         content = self.body.encode(encoding="utf-8")
         if self.msg_type == "markdown":
             headers["Content-Type"] = "text/markdown"
