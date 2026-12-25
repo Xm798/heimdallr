@@ -63,6 +63,7 @@ Heimdallr 是一个非常轻量的通知网关，可以聚合各种推送渠道�
 ## Serverless
 - [腾讯云Serverless](docs/deploy/TencentcloudServerless.md)
 - [阿里云Serverless](docs/deploy/AliyunServerless.md)
+- [Cloudflare Workers](docs/deploy/CloudflareWorkers.md)
 
 ## Docker
 见 [Docker](docs/deploy/Docker.md) （支持 `arm64`、`amd64`架构）

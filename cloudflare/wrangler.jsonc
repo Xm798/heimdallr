@@ -1,0 +1,13 @@
+{
+  "name": "heimdallr",
+  "main": "src/entry.py",
+  "build": {
+    // Wrangler only bundles modules located under the directory of the entrypoint.
+    "command": "cp -R ../heimdallr ../main.py src/",
+    "watch_dir": "../heimdallr"
+  },
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers"],
+  // Keeps variables set in the dashboard across deployments.
+  "keep_vars": true
+}

@@ -1,7 +1,6 @@
 import logging
 import os
 
-import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
@@ -29,6 +28,8 @@ async def exception_handler(request, exc):
 
 
 if __name__ == "__main__":
+    import uvicorn
+
     uvicorn.run(
         "main:app",
         host="0.0.0.0",

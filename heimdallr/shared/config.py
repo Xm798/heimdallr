@@ -7,9 +7,12 @@ from heimdallr.group.group import Group
 
 
 class Config:
-    token_to_group_map: Dict[str, Group] = {}
-
     def __init__(self) -> None:
+        self.token_to_group_map: Dict[str, Group] = {}
+        self.load()
+
+    def load(self) -> None:
+        self.token_to_group_map.clear()
         # get enabled groups
         enabled_groups = get_config_list(ENABLED_GROUPS, "", [])
 

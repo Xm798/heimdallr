@@ -1,0 +1,10 @@
+.dev.vars
+.venv
+.venv-workers
+.wrangler
+node_modules
+pylock.toml
+python_modules
+src/heimdallr
+src/main.py
+uv.lock
